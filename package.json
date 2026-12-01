@@ -10,9 +10,11 @@
   },
   "dependencies": {
     "@alfathir27/redact-cli": "^0.1.0",
+    "@alfathir27/redact-express": "^0.1.0",
     "@alfathir27/redact-fastify": "^0.1.0",
-    "@alfathir27/redact-winston": "^0.1.0",
-    "@alfathir27/redact-intl": "^0.1.0"
+    "@alfathir27/redact-intl": "^0.1.0",
+    "@alfathir27/redact-pino": "^0.1.0",
+    "@alfathir27/redact-winston": "^0.1.0"
   },
   "engines": {
     "node": ">=18"

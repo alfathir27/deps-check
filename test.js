@@ -6,6 +6,8 @@ const assert = require('assert');
 const cli = require('@alfathir27/redact-cli');
 const winstonFormat = require('@alfathir27/redact-winston');
 const fastifyPlugin = require('@alfathir27/redact-fastify');
+const { redactPino } = require('@alfathir27/redact-pino');
+const redactExpress = require('@alfathir27/redact-express');
 const core = require('@alfathir27/redact-intl');
 
 const NIK = '3171054401230001';
@@ -31,6 +33,14 @@ check('winston format agrees with core', () => {
 
 check('fastify plugin is a function', () => {
   assert.strictEqual(typeof fastifyPlugin, 'function');
+});
+
+check('pino formatter agrees with core', () => {
+  assert.strictEqual(redactPino().formatters.log({ nik: NIK }).nik, masked);
+});
+
+check('express middleware is a function', () => {
+  assert.strictEqual(typeof redactExpress, 'function');
 });
 
 check('all packages expose the same country codes', () => {
