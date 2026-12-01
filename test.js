@@ -55,4 +55,31 @@ check('hash style is stable across wrappers', () => {
   assert.strictEqual(a, b);
 });
 
+check('installed packages all resolve to a published version', () => {
+  const pkg = require('./package.json');
+  for (const name of Object.keys(pkg.dependencies)) {
+    const installed = require(`${name}/package.json`);
+    assert.strictEqual(installed.version, '0.1.0', `${name} resolved to ${installed.version}`);
+  }
+});
+
+check('core exposes the documented surface', () => {
+  for (const fn of ['find', 'mask', 'maskObject', 'countries', 'digits']) {
+    assert.strictEqual(typeof core[fn], 'function', `core.${fn} missing`);
+  }
+  const rule = core.find('id');
+  assert.ok(rule, 'indonesian rule missing');
+  assert.ok(rule.pattern instanceof RegExp, 'indonesian rule pattern is not a RegExp');
+  assert.strictEqual(core.maskObject({ nik: NIK }).nik, masked);
+  assert.strictEqual(typeof core.digits(NIK), 'string');
+});
+
+check('every declared dependency is actually required by the suite', () => {
+  const pkg = require('./package.json');
+  const source = require('fs').readFileSync(__filename, 'utf8');
+  for (const name of Object.keys(pkg.dependencies)) {
+    assert.ok(source.includes(`require('${name}')`), `${name} declared but never required`);
+  }
+});
+
 console.log(`\n${passed} assertions passed on node ${process.version} / ${process.platform}`);
