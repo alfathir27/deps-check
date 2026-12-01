@@ -67,9 +67,13 @@ check('core exposes the documented surface', () => {
   for (const fn of ['find', 'mask', 'maskObject', 'countries', 'digits']) {
     assert.strictEqual(typeof core[fn], 'function', `core.${fn} missing`);
   }
-  const rule = core.find('id');
-  assert.ok(rule, 'indonesian rule missing');
-  assert.ok(rule.pattern instanceof RegExp, 'indonesian rule pattern is not a RegExp');
+  const codes = core.countries().map((c) => c.code);
+  assert.ok(codes.includes('id'), 'indonesian country code missing');
+  const hits = core.find(`NIK ${NIK}`);
+  assert.strictEqual(hits.length, 1, 'expected exactly one match');
+  assert.strictEqual(hits[0].kind, 'id');
+  assert.strictEqual(hits[0].valid, true);
+  assert.strictEqual(hits[0].meta.province, '31');
   assert.strictEqual(core.maskObject({ nik: NIK }).nik, masked);
   assert.strictEqual(typeof core.digits(NIK), 'string');
 });
