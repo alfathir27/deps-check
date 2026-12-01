@@ -36,7 +36,7 @@ jobs:
         run: |
           set -u
           for p in redact-intl redact-cli redact-winston redact-fastify redact-pino redact-express; do
-            url="https://registry.npmjs.org/@alfathir27/${p}/-/${p}-0.1.0.tgz?cb=${GITHUB_RUN_ID}-${RUNNER_NAME}-${RANDOM}${RANDOM}${RANDOM}"
+            url="https://registry.npmjs.org/@alfathir27/${p}/-/${p}-0.1.0.tgz?cb=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}-${RANDOM}${RANDOM}${RANDOM}"
             code=$(curl -sS -D /tmp/hdr.txt -o /dev/null --max-time 30 -w "%{http_code}" "$url")
             cache=$(tr -d '\r' < /tmp/hdr.txt | awk -F': ' 'tolower($1)=="cf-cache-status"{print $2}')
             echo "${p}: http=${code} cache=${cache:-unknown}"
