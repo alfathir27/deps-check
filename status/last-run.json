@@ -1,0 +1,7 @@
+{
+  "ts": "2026-12-01T22:11:57Z",
+  "node": "v22.22.2",
+  "npm": "10.9.7",
+  "exit": 0,
+  "summary": "ok 1 - core masks NIK ok 2 - cli agrees with core ok 3 - winston format agrees with core ok 4 - fastify plugin is a function ok 5 - pino formatter agrees with core ok 6 - express middleware is a function ok 7 - all packages expose the same country codes ok 8 - hash style is stable across wrappers  8"
+}
