@@ -1,0 +1,20 @@
+{
+  "name": "deps-check",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Cross-platform compatibility checks for the redact-intl package family",
+  "license": "MIT",
+  "author": "alfathir27 <admin@alfathir.id>",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@alfathir27/redact-cli": "^0.1.0",
+    "@alfathir27/redact-fastify": "^0.1.0",
+    "@alfathir27/redact-winston": "^0.1.0",
+    "@alfathir27/redact-intl": "^0.1.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

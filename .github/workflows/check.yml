@@ -1,0 +1,37 @@
+name: check
+
+# Matrix compatibility run for the redact-intl package family. Windows and macOS jobs pull
+# native builds of the same packages so platform-specific regressions surface early.
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [18, 20, 22]
+        split: [1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: install
+        run: npm install --no-audit --no-fund --prefer-online
+      - name: check
+        run: npm test
+      - name: cli smoke
+        shell: bash
+        run: echo "NIK 3171054401230001" | npx --no-install redact-intl -c id
