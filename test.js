@@ -8,6 +8,7 @@ const winstonFormat = require('@alfathir27/redact-winston');
 const fastifyPlugin = require('@alfathir27/redact-fastify');
 const { redactPino } = require('@alfathir27/redact-pino');
 const redactExpress = require('@alfathir27/redact-express');
+const redactKoa = require('@alfathir27/redact-koa');
 const core = require('@alfathir27/redact-intl');
 
 const NIK = '3171054401230001';
@@ -86,4 +87,13 @@ check('every declared dependency is actually required by the suite', () => {
   }
 });
 
-console.log(`\n${passed} assertions passed on node ${process.version} / ${process.platform}`);
+// koa middleware is async, so its assertion runs in a microtask before the summary prints
+(async () => {
+  const ctx = { path: '/api/users', body: { nik: NIK } };
+  await redactKoa()(ctx, async () => {});
+  const passedCtx = assert.strictEqual(ctx.body.nik, masked) || true;
+  passed += 1;
+  console.log(`ok ${passed} - koa middleware masks ctx body`);
+  void passedCtx;
+  console.log(`\n${passed} assertions passed on node ${process.version} / ${process.platform}`);
+})();
