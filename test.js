@@ -9,6 +9,9 @@ const fastifyPlugin = require('@alfathir27/redact-fastify');
 const { redactPino } = require('@alfathir27/redact-pino');
 const redactExpress = require('@alfathir27/redact-express');
 const redactKoa = require('@alfathir27/redact-koa');
+const redactHapi = require('@alfathir27/redact-hapi');
+const redactBunyan = require('@alfathir27/redact-bunyan');
+const redactLog4js = require('@alfathir27/redact-log4js');
 const core = require('@alfathir27/redact-intl');
 
 const NIK = '3171054401230001';
@@ -85,6 +88,23 @@ check('every declared dependency is actually required by the suite', () => {
   for (const name of Object.keys(pkg.dependencies)) {
     assert.ok(source.includes(`require('${name}')`), `${name} declared but never required`);
   }
+});
+
+check('hapi plugin exposes register', () => {
+  assert.strictEqual(typeof redactHapi.register, 'function');
+  assert.strictEqual(redactHapi.name, 'redact-intl');
+});
+
+check('bunyan serializers mask fields', () => {
+  const out = redactBunyan.serializer()({ nik: NIK, nama: 'Budi' });
+  assert.strictEqual(out.nik, masked);
+  assert.strictEqual(out.nama, 'Budi');
+});
+
+check('log4js layout masks messages', () => {
+  const line = redactLog4js()({ level: 20000, data: [`NIK ${NIK}`] });
+  assert.ok(line.includes(masked), line);
+  assert.ok(line.includes('[INFO]'), line);
 });
 
 // koa middleware is async, so its assertion runs in a microtask before the summary prints
